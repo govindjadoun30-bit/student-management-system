@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">S</div><div><strong>StudentHub</strong><small>Student Management System</small></div></div>
+    <span class="top-label">COLLEGE PORTAL</span>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">ADMINISTRATION</p><h1>Student Dashboard</h1><p class="sub">Manage student records in one simple place.</p></div>
+      <button class="primary" id="addBtn">＋ Add Student</button>
+    </section>
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon purple">♙</span><div><small>Total Students</small><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>Courses</small><strong id="courseCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><small>System Status</small><strong class="online">Online</strong></div></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Student Records</h2><p>View, search, edit or remove student details.</p></div><input id="search" class="search" placeholder="⌕  Search by name, roll no, course..." /></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>COURSE</th><th>SEMESTER</th><th>EMAIL</th><th>ACTIONS</th></tr></thead>
+        <tbody id="studentRows"><tr><td colspan="6" class="empty">Loading students...</td></tr></tbody></table>
+      </div>
+      <p id="notice" class="notice" role="status"></p>
+    </section>
+    <footer>StudentHub · Basic academic project · Student records are stored in MongoDB</footer>
+  </main>
+  <div class="modal-backdrop" id="modal">
+    <form class="modal" id="studentForm">
+      <div class="modal-head"><div><h2 id="formTitle">Add Student</h2><p>Enter the student information below.</p></div><button type="button" class="close" id="closeBtn">×</button></div>
+      <input type="hidden" id="studentId" />
+      <div class="form-grid">
+        <label>Full Name *<input id="name" required placeholder="e.g. Rahul Sharma" /></label>
+        <label>Roll Number *<input id="rollNo" required placeholder="e.g. CS2026001" /></label>
+        <label>Email *<input id="email" type="email" required placeholder="student@example.com" /></label>
+        <label>Phone<input id="phone" placeholder="Mobile number" /></label>
+        <label>Course *<input id="course" required placeholder="e.g. BCA" /></label>
+        <label>Semester *<select id="semester" required><option value="">Select semester</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" type="submit" id="saveBtn">Save Student</button></div>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
